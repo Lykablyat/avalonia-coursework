@@ -1,0 +1,171 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="540"
+        Width="820" Height="540"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        x:Class="OgrenciBilgiFormu.MainWindow"
+        Title="Ana Uygulama: Öğrenci Bilgi Formu">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32" Spacing="20">
+            <!-- Başlık Alanı -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="ANA UYGULAMA"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           Foreground="#0D9488" />
+                <TextBlock Text="Ana Uygulama: Öğrenci Bilgi Formu"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#0F172A" />
+                <TextBlock Text="Grid ile hizalanmış form alanları, RadioButton/CheckBox/ComboBox seçim kontrolleri ve veri doğrulama."
+                           FontSize="13"
+                           Foreground="#475569"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- İki Sütunlu İçerik: Sol Form, Sağ Sonuç -->
+            <Grid ColumnDefinitions="1.2*,1*" ColumnSpacing="24">
+                <!-- Sol: Öğrenci Bilgileri Formu -->
+                <Border Grid.Column="0"
+                        Background="#FFFFFF"
+                        BorderBrush="#CBD5E1"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="24">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="ÖĞRENCİ BİLGİLERİ"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#1E293B"
+                                   HorizontalAlignment="Center" />
+
+                        <!-- Grid ile Hizalanmış Temel Alanlar -->
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                              RowSpacing="12"
+                              ColumnSpacing="14">
+
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Ad:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1"
+                                     Name="txtAd"
+                                     PlaceholderText="Örn: Beste" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="Soyad:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1"
+                                     Name="txtSoyad"
+                                     PlaceholderText="Örn: Kaysi" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="Öğrenci No:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1"
+                                     Name="txtOgrenciNo"
+                                     PlaceholderText="Örn: 12345" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0"
+                                       Text="Bölüm:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <ComboBox Grid.Row="3" Grid.Column="1"
+                                      Name="cmbBolum"
+                                      PlaceholderText="Bölüm seçiniz"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBoxItem Content="Yazılım Mühendisliği" />
+                                <ComboBoxItem Content="Bilgisayar Mühendisliği" />
+                                <ComboBoxItem Content="Elektrik-Elektronik" />
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0"
+                                       Text="Sınıf:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <StackPanel Grid.Row="4" Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Spacing="12">
+                                <RadioButton Name="rb1" Content="1" GroupName="Sinif" />
+                                <RadioButton Name="rb2" Content="2" GroupName="Sinif" />
+                                <RadioButton Name="rb3" Content="3" GroupName="Sinif" />
+                                <RadioButton Name="rb4" Content="4" GroupName="Sinif" />
+                            </StackPanel>
+                        </Grid>
+
+                        <CheckBox Name="chkAktif"
+                                  Content="Aktif öğrenci"
+                                  IsChecked="True" />
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10"
+                                    HorizontalAlignment="Center">
+                            <Button Name="btnGoster"
+                                    Content="Bilgileri Göster"
+                                    Padding="24,10"
+                                    FontWeight="SemiBold"
+                                    Background="#ECFDF5"
+                                    Foreground="#0F766E"
+                                    BorderBrush="#0D9488"
+                                    BorderThickness="1.5"
+                                    CornerRadius="6"
+                                    Click="BtnGoster_Click" />
+
+                            <Button Name="btnTemizle"
+                                    Content="Temizle"
+                                    Padding="16,10"
+                                    Background="#F1F5F9"
+                                    Foreground="#334155"
+                                    BorderBrush="#CBD5E1"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Click="BtnTemizle_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sağ: Sonuç Alanı -->
+                <Border Grid.Column="1"
+                        Name="brdSonuc"
+                        Background="#ECFDF5"
+                        BorderBrush="#A7F3D0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="24">
+                    <StackPanel Spacing="16">
+                        <TextBlock Name="lblSonucBaslik"
+                                   Text="SONUÇ"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#065F46"
+                                   HorizontalAlignment="Center" />
+
+                        <TextBlock Name="lblSonuc"
+                                   Text="Formu doldurup 'Bilgileri Göster' butonuna tıklayınız."
+                                   FontSize="15"
+                                   LineHeight="26"
+                                   Foreground="#1E293B"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

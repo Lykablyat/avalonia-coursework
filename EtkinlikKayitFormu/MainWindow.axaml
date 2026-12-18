@@ -1,0 +1,172 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="540"
+        Width="820" Height="540"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        x:Class="EtkinlikKayitFormu.MainWindow"
+        Title="Sınıf İçi Uygulama: Etkinlik Kayıt Formu">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32" Spacing="20">
+            <!-- Başlık Alanı -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="SINIF İÇİ UYGULAMA"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           Foreground="#0D9488" />
+                <TextBlock Text="Sınıf İçi Uygulama: Etkinlik Kayıt Formu"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#0F172A" />
+                <TextBlock Text="Grid yerleşimi, ComboBox, RadioButton, CheckBox olayları ve veri doğrulama içeren etkinlik kayıt ekranı."
+                           FontSize="13"
+                           Foreground="#475569"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- İki Sütunlu İçerik -->
+            <Grid ColumnDefinitions="1.25*,1*" ColumnSpacing="24">
+                <!-- Sol: Etkinlik Kayıt Formu -->
+                <Border Grid.Column="0"
+                        Background="#FFFFFF"
+                        BorderBrush="#CBD5E1"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="24">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="ETKİNLİK KAYIT BİLGİLERİ"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#1E293B"
+                                   HorizontalAlignment="Center" />
+
+                        <!-- Grid ile Hizalanmış Form Alanları -->
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              RowSpacing="12"
+                              ColumnSpacing="14">
+
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Ad Soyad:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1"
+                                     Name="txtAdSoyad"
+                                     PlaceholderText="Örn: Ahmet Yılmaz" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="E-posta:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1"
+                                     Name="txtEposta"
+                                     PlaceholderText="Örn: ahmet@universite.edu.tr" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="Etkinlik Türü:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <ComboBox Grid.Row="2" Grid.Column="1"
+                                      Name="cmbEtkinlikTuru"
+                                      PlaceholderText="Etkinlik türü seçiniz"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBoxItem Content="Seminer" />
+                                <ComboBoxItem Content="Atölye Çalışması (Workshop)" />
+                                <ComboBoxItem Content="Konferans" />
+                                <ComboBoxItem Content="Hackathon" />
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0"
+                                       Text="Katılım Şekli:"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                            <StackPanel Grid.Row="3" Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Spacing="16">
+                                <RadioButton Name="rbYuzYuze"
+                                             Content="Yüz Yüze"
+                                             GroupName="KatilimSekli" />
+                                <RadioButton Name="rbCevrimici"
+                                             Content="Çevrimiçi"
+                                             GroupName="KatilimSekli" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Bildirim CheckBox -->
+                        <StackPanel Spacing="4">
+                            <CheckBox Name="chkBildirim"
+                                      Content="Bildirim al (Etkinlik duyurularını gönder)"
+                                      IsCheckedChanged="ChkBildirim_IsCheckedChanged" />
+                            <TextBlock Name="lblBildirimDurum"
+                                       Text="Bildirim tercihi: Kapalı"
+                                       FontSize="12"
+                                       Foreground="#64748B" />
+                        </StackPanel>
+
+                        <!-- İşlem Butonları -->
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10"
+                                    HorizontalAlignment="Center">
+                            <Button Name="btnKayit"
+                                    Content="Kayıt Ol"
+                                    Padding="24,10"
+                                    FontWeight="SemiBold"
+                                    Background="#ECFDF5"
+                                    Foreground="#0F766E"
+                                    BorderBrush="#0D9488"
+                                    BorderThickness="1.5"
+                                    CornerRadius="6"
+                                    Click="BtnKayit_Click" />
+
+                            <Button Name="btnTemizle"
+                                    Content="Temizle"
+                                    Padding="16,10"
+                                    Background="#F1F5F9"
+                                    Foreground="#334155"
+                                    BorderBrush="#CBD5E1"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Click="BtnTemizle_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sağ: Mesaj / Sonuç Alanı -->
+                <Border Grid.Column="1"
+                        Name="brdMesaj"
+                        Background="#ECFDF5"
+                        BorderBrush="#A7F3D0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="24">
+                    <StackPanel Spacing="16">
+                        <TextBlock Name="lblMesajBaslik"
+                                   Text="KAYIT MESAJI"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#065F46"
+                                   HorizontalAlignment="Center" />
+
+                        <TextBlock Name="lblMesaj"
+                                   Text="Etkinliğe kayıt olmak için formu doldurup 'Kayıt Ol' butonuna tıklayınız."
+                                   FontSize="15"
+                                   LineHeight="26"
+                                   Foreground="#1E293B"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

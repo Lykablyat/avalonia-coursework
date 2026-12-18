@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:bolum="clr-namespace:BolumSecimiUygulamasi;assembly=BolumSecimiUygulamasi"
+        xmlns:ogrenci="clr-namespace:OgrenciBilgiFormu;assembly=OgrenciBilgiFormu"
+        xmlns:etkinlik="clr-namespace:EtkinlikKayitFormu;assembly=EtkinlikKayitFormu"
+        mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="640"
+        Width="980" Height="640"
+        MinWidth="760" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        x:Class="adsoyad.MainWindow"
+        Title="Avalonia UI - Hafta 5 Uygulamaları (Birleşik Ana Uygulama)">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ÜST NAVBAR -->
+        <Border Grid.Row="0"
+                Background="#0F172A"
+                Padding="24,14"
+                BorderBrush="#1E293B"
+                BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+
+                <!-- Sol: Uygulama Başlığı -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="GÖRSEL PROGRAMLAMA • AVALONIA UI"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="#2DD4BF" />
+                    <TextBlock Text="Hafta 5 Uygulamaları"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#F8FAFC" />
+                </StackPanel>
+
+                <!-- Orta: Navbar Geçiş Butonları -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <Button Name="btnNavBolum"
+                            Content="1. Bölüm Seçimi"
+                            Padding="16,9"
+                            CornerRadius="6"
+                            FontWeight="SemiBold"
+                            Click="BtnNavBolum_Click" />
+
+                    <Button Name="btnNavOgrenci"
+                            Content="2. Öğrenci Bilgi Formu"
+                            Padding="16,9"
+                            CornerRadius="6"
+                            FontWeight="SemiBold"
+                            Click="BtnNavOgrenci_Click" />
+
+                    <Button Name="btnNavEtkinlik"
+                            Content="3. Etkinlik Kayıt Formu"
+                            Padding="16,9"
+                            CornerRadius="6"
+                            FontWeight="SemiBold"
+                            Click="BtnNavEtkinlik_Click" />
+                </StackPanel>
+
+                <!-- Sağ: Seçili Uygulamayı Bağımsız Pencerede Açma Butonu -->
+                <Button Grid.Column="2"
+                        Name="btnBagimsizAc"
+                        Content="Ayrı Pencerede Aç"
+                        Padding="14,8"
+                        CornerRadius="6"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Background="#1E293B"
+                        Foreground="#E2E8F0"
+                        BorderBrush="#334155"
+                        BorderThickness="1"
+                        VerticalAlignment="Center"
+                        Click="BtnBagimsizAc_Click" />
+            </Grid>
+        </Border>
+
+        <!-- ORTA: AKTİF UYGULAMA İÇERİK ALANI -->
+        <Grid Grid.Row="1">
+            <bolum:BolumSecimiView Name="viewBolumSecimi" IsVisible="True" />
+            <ogrenci:OgrenciBilgiView Name="viewOgrenciBilgi" IsVisible="False" />
+            <etkinlik:EtkinlikKayitView Name="viewEtkinlikKayit" IsVisible="False" />
+        </Grid>
+
+        <!-- ALT: DURUM ÇUBUĞU -->
+        <Border Grid.Row="2"
+                Background="#F1F5F9"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,1,0,0"
+                Padding="24,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Name="lblAktifProje"
+                           Text="Aktif Bağımsız Proje: BolumSecimiUygulamasi (Mini Uygulama: Bölüm Seçimi)"
+                           FontSize="12"
+                           Foreground="#475569"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="Üst menüden (Navbar) uygulamalar arasında geçiş yapabilirsiniz."
+                           FontSize="12"
+                           Foreground="#64748B"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

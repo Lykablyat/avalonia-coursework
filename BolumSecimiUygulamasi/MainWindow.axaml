@@ -1,0 +1,90 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
+        Width="600" Height="450"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        x:Class="BolumSecimiUygulamasi.MainWindow"
+        Title="Mini Uygulama: Bölüm Seçimi">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32" Spacing="20" MaxWidth="480" HorizontalAlignment="Stretch">
+            <!-- Başlık Alanı -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="SEÇİM KONTROLLERİ"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           Foreground="#0D9488" />
+                <TextBlock Text="Mini Uygulama: Bölüm Seçimi"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#0F172A" />
+                <TextBlock Text="ComboBox ile açılır listeden seçim yapıldığında SelectionChanged olayı tetiklenir ve sonuç anında güncellenir."
+                           FontSize="13"
+                           Foreground="#475569"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- Seçim Kartı -->
+            <Border Background="#FFFFFF"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="24">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Bölüm"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="#1E293B" />
+
+                    <ComboBox Name="cmbBolum"
+                              PlaceholderText="Bölüm seçiniz"
+                              HorizontalAlignment="Stretch"
+                              SelectionChanged="CmbBolum_SelectionChanged">
+                        <ComboBoxItem Content="Yazılım Mühendisliği" />
+                        <ComboBoxItem Content="Bilgisayar Mühendisliği" />
+                        <ComboBoxItem Content="Elektrik-Elektronik" />
+                    </ComboBox>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+                        <Button Name="btnTemizle"
+                                Content="Seçimi Temizle"
+                                Padding="16,8"
+                                Background="#F1F5F9"
+                                Foreground="#334155"
+                                BorderBrush="#CBD5E1"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Click="BtnTemizle_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Sonuç Alanı -->
+            <Border Name="brdSonuc"
+                    Background="#ECFDF5"
+                    BorderBrush="#A7F3D0"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20,16">
+                <StackPanel Spacing="4">
+                    <TextBlock Name="lblSonuc"
+                               Text="Seçilen bölüm: Henüz seçim yapılmadı"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="#065F46"
+                               HorizontalAlignment="Center"
+                               TextWrapping="Wrap" />
+                    <TextBlock Name="lblIndeksBilgi"
+                               Text="SelectedIndex: -1 (Seçim yok)"
+                               FontSize="12"
+                               Foreground="#047857"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
+
